@@ -1,33 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-  }
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-  }
+  /* Warm espresso-obsidian dark theme matched to logo potato brown */
+  --bg: #0d0905;
+  --bg-subtle: rgba(20, 13, 7, 0.76);
+  --surface: rgba(22, 14, 7, 0.86);
+  --surface-glass: rgba(22, 14, 7, 0.66);
+  --surface-strong: rgba(24, 15, 8, 0.92);
+  --border: rgba(232, 168, 96, 0.14);
+  --border-strong: rgba(232, 168, 96, 0.36);
+  --text: #fdf8f2;
+  --text-muted: rgba(253, 240, 224, 0.76);
+  --text-faint: rgba(232, 168, 96, 0.56);
 
-  /* Pure white light mode (default) + deep ocean-midnight dark mode */
-  --bg: light-dark(#ffffff, #030b0f);
-  --bg-subtle: light-dark(rgba(236, 250, 253, 0.86), rgba(4, 18, 24, 0.74));
-  --surface: light-dark(rgba(255, 255, 255, 0.92), rgba(5, 20, 28, 0.84));
-  --surface-glass: light-dark(rgba(255, 255, 255, 0.8), rgba(5, 20, 28, 0.64));
-  --surface-strong: light-dark(rgba(255, 255, 255, 0.95), rgba(5, 20, 28, 0.9));
-  --border: light-dark(rgba(8, 51, 68, 0.11), rgba(207, 250, 254, 0.14));
-  --border-strong: light-dark(rgba(8, 145, 178, 0.32), rgba(34, 211, 238, 0.36));
-  --text: light-dark(#06202b, #f0fdff);
-  --text-muted: light-dark(#3b5a68, rgba(207, 250, 254, 0.76));
-  --text-faint: light-dark(#64808c, rgba(165, 243, 252, 0.56));
-
-  /* Aqua Splash accent system */
-  --phantom: light-dark(#0891b2, #06b6d4);
-  --phantom-bright: light-dark(#06b6d4, #67e8f9);
-  --phantom-deep: light-dark(#0e7490, #0891b2);
-  --phantom-soft: light-dark(rgba(6, 182, 212, 0.12), rgba(34, 211, 238, 0.16));
-  --phantom-glow: light-dark(rgba(6, 182, 212, 0.25), rgba(34, 211, 238, 0.34));
+  /* Logo Potato Brown accent system (sampled from potato-mark.png) */
+  --phantom: #c88840;
+  --phantom-bright: #e8a860;
+  --phantom-deep: #885020;
+  --phantom-soft: rgba(232, 168, 96, 0.15);
+  --phantom-glow: rgba(200, 136, 64, 0.32);
 
   --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, Cambria, serif;
@@ -109,6 +102,52 @@
   pointer-events: none;
 }
 
+/* Hardware notch + liquid glassmorphism navbar */
+.glass-notch {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 18, 9, 0.74) 0%,
+    rgba(16, 10, 5, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 20px 54px -20px rgba(200, 136, 64, 0.32),
+    inset 0 1px 0 rgba(255, 244, 230, 0.14),
+    inset 0 -1px 0 rgba(232, 168, 96, 0.22);
+  border-color: rgba(232, 168, 96, 0.22);
+}
+
+.glass-notch-docked::before,
+.glass-notch-docked::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  transition: opacity 0.35s ease;
+}
+
+.glass-notch-docked::before {
+  left: -22px;
+  background: radial-gradient(
+    circle at 0 100%,
+    transparent 21.5px,
+    rgba(28, 18, 9, 0.74) 22px
+  );
+}
+
+.glass-notch-docked::after {
+  right: -22px;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 21.5px,
+    rgba(28, 18, 9, 0.74) 22px
+  );
+}
+
 /* Seamless marquee animations */
 @keyframes marquee-left {
   0% {
@@ -175,7 +214,7 @@
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: light-dark(rgba(8, 145, 178, 0.34), rgba(34, 211, 238, 0.38));
+  background: rgba(200, 136, 64, 0.42);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -8,7 +8,6 @@ const LINE_EASE = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const preloaderDone = useAppStore((s) => s.preloaderDone);
   const openInquiry = useAppStore((s) => s.openInquiry);
-  const theme = useAppStore((s) => s.theme);
 
   const reveal = preloaderDone ? 'visible' : 'hidden';
 
@@ -20,11 +19,7 @@ export function Hero() {
       {/* Blurred backdrop shape centered behind hero content */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute top-1/2 left-1/2 h-[527px] w-[984px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 blur-[82px] transition-colors duration-500 ${
-          theme === 'dark'
-            ? 'bg-[#030b0f] opacity-90'
-            : 'bg-white opacity-75'
-        }`}
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[527px] w-[984px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 bg-[#0d0905] opacity-90 blur-[82px]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center">

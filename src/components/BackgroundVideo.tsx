@@ -9,7 +9,6 @@ const FADE_DURATION = 0.5;
 export function BackgroundVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const isPaused = useAppStore((s) => s.isPaused);
-  const theme = useAppStore((s) => s.theme);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -86,31 +85,7 @@ export function BackgroundVideo() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--bg)]"
     >
-      {/* Luminance-to-alpha key: strips only the dark background so the original dark-theme tubes float on pure white */}
-      <svg className="absolute h-0 w-0" aria-hidden="true">
-        <defs>
-          <filter
-            id="dark-tubes-on-white"
-            colorInterpolationFilters="sRGB"
-            x="0"
-            y="0"
-            width="100%"
-            height="100%"
-          >
-            <feColorMatrix
-              type="matrix"
-              values="
-                1   0   0   0  0
-                0   1   0   0  0
-                0   0   1   0  0
-                6.2 6.2 5.0 0 -0.62
-              "
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Looping video with custom JS fade-in / fade-out (no gradient overlays on the video) */}
+      {/* Looping dark-theme 3D tubes tinted into warm potato brown (no gradient overlays) */}
       <video
         ref={videoRef}
         src={VIDEO_URL}
@@ -120,10 +95,7 @@ export function BackgroundVideo() {
         className="absolute inset-0 h-full w-full object-cover"
         style={{
           opacity: 0,
-          filter:
-            theme === 'light'
-              ? 'url(#dark-tubes-on-white) hue-rotate(-52deg) saturate(1.18)'
-              : 'hue-rotate(-52deg) saturate(1.15)',
+          filter: 'hue-rotate(128deg) saturate(1.1) brightness(0.92)',
         }}
       />
     </div>

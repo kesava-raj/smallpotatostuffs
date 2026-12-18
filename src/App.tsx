@@ -56,23 +56,7 @@ export default function App() {
     (s) => s.selectedProject !== null || s.inquiryOpen,
   );
   const setScrollProgress = useAppStore((s) => s.setScrollProgress);
-  const syncTheme = useAppStore((s) => s.syncThemeFromSystemOrStorage);
   const lenisRef = useRef<Lenis | null>(null);
-
-  // Keep theme synchronized with OS preference changes & cross-tab storage edits
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSystemChange = () => syncTheme();
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === 'color-scheme') syncTheme();
-    };
-    mq.addEventListener('change', onSystemChange);
-    window.addEventListener('storage', onStorage);
-    return () => {
-      mq.removeEventListener('change', onSystemChange);
-      window.removeEventListener('storage', onStorage);
-    };
-  }, [syncTheme]);
 
   // Global scroll progress tracker (feeds top progress rail)
   useEffect(() => {

@@ -167,7 +167,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono-tech text-xs text-[var(--text-muted)]">
           <p>© {new Date().getFullYear()} Small Potato Stuffs. All rights reserved.</p>
-          <p>Freshly peeled &amp; shipped with React, Framer Motion &amp; Aqua Splash.</p>
+          <p>Freshly peeled &amp; shipped with React, Framer Motion &amp; warm craft.</p>
         </div>
       </div>
     </footer>
