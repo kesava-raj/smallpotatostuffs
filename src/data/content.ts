@@ -1,15 +1,18 @@
 export type ProjectCategory =
   | 'All'
-  | 'Web Apps'
-  | '3D / WebGL'
-  | 'E-Commerce'
-  | 'Brand Sites';
+  | 'Architecture'
+  | 'Residential'
+  | 'Hospitality'
+  | 'Commercial'
+  | 'Lighting & Objects';
 
 export interface Project {
   id: string;
   index: string;
   title: string;
   client: string;
+  location: string;
+  area: string;
   year: string;
   category: Exclude<ProjectCategory, 'All'>;
   tagline: string;
@@ -28,199 +31,212 @@ export interface Project {
 
 export const CATEGORIES: ProjectCategory[] = [
   'All',
-  '3D / WebGL',
-  'Web Apps',
-  'E-Commerce',
-  'Brand Sites',
+  'Architecture',
+  'Residential',
+  'Hospitality',
+  'Commercial',
+  'Lighting & Objects',
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'kestrel-avionics',
+    id: 'atelier-vera',
     index: '01',
-    title: 'Kestrel Avionics',
-    client: 'Kestrel Aero Systems',
+    title: 'Atelier Véra',
+    client: 'Véra Architects',
+    location: 'Goa, India',
+    area: '6,400 sq ft',
     year: '2026',
-    category: '3D / WebGL',
-    tagline: 'Real-time 3D propulsion configurator & product launch site.',
+    category: 'Architecture',
+    tagline: 'Minimalist digital monograph & floorplan archive for a coastal residence practice.',
     description:
-      'An interactive WebGL launch experience letting aerospace engineers orbit, inspect, and toggle cutaway layers of next-gen electric turbine modules right in the browser.',
+      'An editorial portfolio built around generous negative space, crisp full-bleed elevation photography, interactive floorplan layers, and lightning-fast project indexing.',
     challenge:
-      'Complex CAD models stalled mobile browsers and made their flagship hardware launch feel slow and inaccessible.',
+      'High-resolution architectural photographs took over 9 seconds to load, causing prospective private villa clients to bounce before seeing drawings.',
     solution:
-      'We re-engineered the geometry pipeline with progressive GLB streaming, custom phantom-blue rim shaders, and scroll-synchronized camera paths running at a locked 60 FPS.',
+      'Built a progressive responsive image pipeline with crisp editorial typography, smooth chapter transitions, and an interactive inquiry flow tailored for private commissions.',
     metrics: [
-      { label: 'Frame Rate', value: '60 FPS' },
-      { label: 'Lead Lift', value: '+214%' },
-      { label: 'Avg. Session', value: '4m 32s' },
+      { label: 'Inquiry Lift', value: '+182%' },
+      { label: 'Load Time', value: '0.8s' },
+      { label: 'Avg. Session', value: '4m 18s' },
     ],
-    stack: ['React', 'Three.js', 'R3F', 'GLSL', 'TypeScript', 'GSAP'],
+    stack: ['React', 'TypeScript', 'Framer Motion', 'Sanity CMS'],
     deliverables: [
-      'Interactive 3D Product Viewer',
-      'Marketing Launch Site',
-      'Shader Library',
-      'Performance Optimization',
+      'Digital Monograph Website',
+      'Interactive Floorplan Viewer',
+      'CMS Project Archive',
+      'Commission Inquiry Flow',
     ],
     accent: '#0891B2',
     accentAlt: '#22D3EE',
-    image: '/images/work-kestrel.jpg',
+    image: '/images/work-vera.jpg',
     pattern: 'orbit',
     featuredSpan: true,
   },
   {
-    id: 'meridian-pay',
+    id: 'kanso-interiors',
     index: '02',
-    title: 'Meridian Treasury',
-    client: 'Meridian Financial',
+    title: 'Kanso Interiors',
+    client: 'Kanso Spatial Studio',
+    location: 'Bengaluru, India',
+    area: '3,850 sq ft',
     year: '2026',
-    category: 'Web Apps',
-    tagline: 'Real-time multi-currency cashflow cockpit for modern CFOs.',
+    category: 'Residential',
+    tagline: 'Warm Japandi lookbook & client consultation portal for bespoke homes.',
     description:
-      'High-density web application with instant filtering, keyboard-first workflows, live FX charts, and fluid state transitions across dark and light workspaces.',
+      'A calm, tactile web showcase highlighting natural travertine, pale oak millwork, and curated room transformations with room-by-room material notes.',
     challenge:
-      'Legacy reporting dashboards took 8+ seconds to load and forced finance teams to export spreadsheets for every forecast.',
+      'Their Instagram feed showcased rooms well, but high-ticket homeowners couldn’t browse material palettes, square-footage scope, or past full-home timelines.',
     solution:
-      'Built a streaming React + TypeScript architecture with optimistic updates, virtualized ledgers, and custom motion primitives that keep financial clarity effortless.',
+      'Designed a serene magazine-style residential portfolio pairing crisp daylight imagery with expandable material specs and a guided consultation booking flow.',
     metrics: [
-      { label: 'Time to Interactive', value: '0.9s' },
+      { label: 'Consultations', value: '3.1x' },
       { label: 'Lighthouse', value: '99/100' },
-      { label: 'Adoption Rate', value: '92%' },
+      { label: 'Bounce Drop', value: '-44%' },
     ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'PostgreSQL'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'CMS'],
     deliverables: [
-      'Full-Stack Web App',
-      'Design System',
-      'Keyboard Command Palette',
-      'API Architecture',
+      'Residential Portfolio Site',
+      'Material Palette Lookbook',
+      'Guided Project Brief Form',
+      'Mobile Optimization',
     ],
     accent: '#0E7490',
     accentAlt: '#06B6D4',
-    image: '/images/work-meridian.jpg',
+    image: '/images/work-kanso.jpg',
     pattern: 'bars',
   },
   {
-    id: 'solis-audio',
+    id: 'sora-pavilions',
     index: '03',
-    title: 'Solis Acoustics',
-    client: 'Solis Sound Lab',
+    title: 'Sora Pavilions',
+    client: 'Sora Hospitality Group',
+    location: 'Ubud, Bali',
+    area: '14,200 sq ft',
     year: '2025',
-    category: 'E-Commerce',
-    tagline: 'Tactile storefront for studio-grade spatial headphones.',
+    category: 'Hospitality',
+    tagline: 'Atmospheric sanctuary website & direct suite booking flow for a courtyard spa hotel.',
     description:
-      'A conversion-focused headless commerce experience combining smooth product color switching, interactive acoustic frequency visualizers, and lightning checkout.',
+      'Scroll-choreographed hospitality storytelling immersing guests in pale plaster walls, shallow aqua pools, and dappled daylight before moving cleanly into reservation selection.',
     challenge:
-      'High drop-off on product pages because static studio photos failed to convey build quality or sound signature.',
+      'Over 70% of bookings came through high-commission OTAs because their old website felt clunky on phones and lacked visual mood.',
     solution:
-      'Paired crisp responsive macro showcases with subtle WebGL soundwave canvases and a sub-second cart drawer built for mobile-first shoppers.',
+      'Crafted a serene dual-theme digital flagship with instant room comparison, smooth gallery transitions, and a streamlined direct booking path.',
     metrics: [
-      { label: 'Conversion Lift', value: '+64%' },
-      { label: 'Cart Speed', value: '180ms' },
-      { label: 'Bounce Drop', value: '-41%' },
+      { label: 'Direct Bookings', value: '+74%' },
+      { label: 'OTA Drop', value: '-32%' },
+      { label: 'Mobile Speed', value: '97/100' },
     ],
-    stack: ['React', 'Shopify Headless', 'Framer Motion', 'Tailwind CSS'],
+    stack: ['React', 'Framer Motion', 'Lenis', 'Tailwind CSS'],
     deliverables: [
-      'Headless Storefront',
-      'Interactive Audio Visualizer',
-      'Checkout Flow Optimization',
-      'CMS Integration',
+      'Hospitality Flagship Site',
+      'Suite Gallery & Amenities',
+      'Direct Booking Integration',
+      'SEO & Local Schema',
     ],
     accent: '#06B6D4',
     accentAlt: '#67E8F9',
-    image: '/images/work-solis.jpg',
+    image: '/images/work-sora.jpg',
     pattern: 'waves',
   },
   {
-    id: 'vanta-labs',
+    id: 'monolith-studio',
     index: '04',
-    title: 'Vanta Robotics',
-    client: 'Vanta Autonomous Inc.',
+    title: 'Monolith Studio',
+    client: 'Monolith Commercial Design',
+    location: 'Mumbai, India',
+    area: '11,500 sq ft',
     year: '2025',
-    category: 'Brand Sites',
-    tagline: 'Editorial digital flagship for an autonomous warehouse startup.',
+    category: 'Commercial',
+    tagline: 'Editorial showcase & credentials deck for a workplace architecture studio.',
     description:
-      'Kinetic typography, scroll-scrubbed manifesto chapters, and interactive fleet simulations turning deep industrial tech into a memorable Series B narrative.',
+      'Clean architectural storytelling spotlighting curved plaster boardrooms, acoustic lounges, and skylight offices built for venture-backed founders and creative teams.',
     challenge:
-      'Investors and enterprise buyers couldn’t quickly grasp how Vanta’s software orchestrated thousands of bots in real time.',
+      'Enterprise workplace RFPs required fast access to past commercial builds, team credentials, and square-footage breakdowns rather than generic agency slides.',
     solution:
-      'Crafted a bold storytelling site featuring interactive node topology previews, crisp dual-theme presentation, and effortless CMS publishing.',
+      'Built a razor-sharp commercial portfolio with structured spec tables, downloadable credentials summaries, and instant project filtering by workspace typology.',
     metrics: [
-      { label: 'Series B Raised', value: '$42M' },
-      { label: 'Demo Requests', value: '3.4x' },
-      { label: 'Core Web Vitals', value: '100%' },
+      { label: 'RFP Wins', value: '+62%' },
+      { label: 'Deck Downloads', value: '2.8k' },
+      { label: 'Core Vitals', value: '100%' },
     ],
-    stack: ['Vite', 'React', 'Framer Motion', 'Lenis', 'TypeScript'],
+    stack: ['Vite', 'React', 'TypeScript', 'Tailwind CSS'],
     deliverables: [
-      'Brand Digital Flagship',
-      'Interactive Node Diagrams',
-      'Motion System',
-      'Investor Portal',
+      'Commercial Studio Website',
+      'Structured Case Studies',
+      'PDF Credentials Export',
+      'Analytics Wiring',
     ],
     accent: '#0E7490',
     accentAlt: '#22D3EE',
-    image: '/images/work-vanta.jpg',
+    image: '/images/work-monolith.jpg',
     pattern: 'nodes',
   },
   {
-    id: 'prism-cloud',
+    id: 'forme-objects',
     index: '05',
-    title: 'Prism Compute',
-    client: 'Prism Cloud Infrastructure',
+    title: 'Forme Objects',
+    client: 'Forme Architectural Lighting',
+    location: 'Copenhagen, Denmark',
+    area: 'Trade Catalog',
     year: '2026',
-    category: '3D / WebGL',
-    tagline: 'Interactive global edge-network globe & developer docs hub.',
+    category: 'Lighting & Objects',
+    tagline: 'Minimalist digital showroom & IES/CAD spec library for bespoke lighting.',
     description:
-      'An atmospheric WebGL hero showcasing 140+ live edge nodes across a glass sphere, paired with ultra-fast documentation and interactive latency calculators.',
+      'Serene dual-theme catalog allowing architects and interior designers to inspect fixture proportions, compare finishes, download spec sheets, and request room schedules.',
     challenge:
-      'Developer tools often look indistinguishable; Prism needed a signature visual identity without sacrificing documentation speed.',
+      'Trade buyers wasted hours chasing PDF spec sheets, finish swatches, and lead times across dozens of email threads.',
     solution:
-      'Isolated the WebGL canvas on its own render budget with graceful reduced-motion fallbacks and instant page transitions across docs and pricing.',
+      'Created an airy gallery-grade showroom with instant finish toggles, organized spec downloads, and a one-click trade quote basket.',
     metrics: [
-      { label: 'Signups / Mo', value: '+148%' },
-      { label: 'Docs Search', value: '<20ms' },
-      { label: 'Uptime SLA', value: '99.99%' },
-    ],
-    stack: ['React', 'Three.js', 'GLSL', 'MDX', 'Tailwind CSS'],
-    deliverables: [
-      '3D Edge Globe',
-      'Developer Portal',
-      'Latency Calculator',
-      'Theme Engine',
-    ],
-    accent: '#0891B2',
-    accentAlt: '#67E8F9',
-    image: '/images/work-prism.jpg',
-    pattern: 'prism',
-    featuredSpan: true,
-  },
-  {
-    id: 'nordic-form',
-    index: '06',
-    title: 'Forme Studio',
-    client: 'Forme Architectural Objects',
-    year: '2025',
-    category: 'E-Commerce',
-    tagline: 'Minimalist digital showroom for bespoke architectural lighting.',
-    description:
-      'Serene dual-theme catalog allowing architects to explore finishes, download spec sheets, and configure room-scale fixture packs smoothly.',
-    challenge:
-      'Trade buyers struggled to compare finishes and download CAD/IES specs across hundreds of product SKUs.',
-    solution:
-      'Built a razor-sharp grid system with dynamic finish previews, instant spec filtering, and quote-request drawers tailored for architectural studios.',
-    metrics: [
-      { label: 'Trade Inquiries', value: '+89%' },
+      { label: 'Trade Inquiries', value: '+94%' },
       { label: 'Spec Downloads', value: '12.4k' },
-      { label: 'Page Weight', value: '380kb' },
+      { label: 'Page Weight', value: '390kb' },
     ],
     stack: ['Next.js', 'Sanity CMS', 'GSAP', 'TypeScript'],
     deliverables: [
       'Digital Showroom',
-      'Trade Quote Engine',
-      'CMS Architecture',
-      'Responsive UI Kit',
+      'Trade Spec Library',
+      'Quote Request Drawer',
+      'Responsive UI System',
     ],
     accent: '#155E75',
     accentAlt: '#22D3EE',
     image: '/images/work-forme.jpg',
+    pattern: 'prism',
+    featuredSpan: true,
+  },
+  {
+    id: 'casa-luma',
+    index: '06',
+    title: 'Casa Luma',
+    client: 'Luma Living & Interiors',
+    location: 'Lisbon, Portugal',
+    area: '4,900 sq ft',
+    year: '2025',
+    category: 'Residential',
+    tagline: 'Sun-drenched Mediterranean villa chronicle featuring arched plaster & terrazzo craft.',
+    description:
+      'An intimate architectural story following a heritage courtyard villa restoration — combining soft sunlight photography, before/after spatial notes, and artisan credits.',
+    challenge:
+      'Luma wanted a timeless digital archive that captured quiet light, plaster texture, and warmth without cluttering the photography with loud UI chrome.',
+    solution:
+      'Paired delicate Instrument Serif italic typography with frameless full-width photo bands, gentle scroll pacing, and a whisper-quiet contact drawer.',
+    metrics: [
+      { label: 'Press Features', value: '9' },
+      { label: 'Avg. Read Time', value: '3m 54s' },
+      { label: 'Lead Quality', value: '+140%' },
+    ],
+    stack: ['React', 'Framer Motion', 'Lenis', 'TypeScript'],
+    deliverables: [
+      'Villa Story Microsite',
+      'Full-Bleed Gallery System',
+      'Artisan Credits Index',
+      'Editorial Typography Kit',
+    ],
+    accent: '#0891B2',
+    accentAlt: '#67E8F9',
+    image: '/images/work-casa-luma.jpg',
     pattern: 'grid',
   },
 ];
@@ -346,24 +362,24 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'Small Potato Stuffs turned our dense CAD product into a browser experience investors couldn’t stop orbiting. Demo requests more than doubled in the first month.',
-    author: 'Elena Vance',
-    role: 'VP of Product',
-    company: 'Kestrel Aero Systems',
+      'Small Potato Stuffs treated our architectural photographs like a real print monograph. Private villa inquiries jumped nearly 3x in the first quarter.',
+    author: 'Elena Véra',
+    role: 'Principal Architect',
+    company: 'Véra Architects',
   },
   {
     quote:
-      'Rare agency that obsesses equally over shader polish and Core Web Vitals. Every transition feels intentional, fast, and effortlessly solid on mobile.',
-    author: 'Marcus Chen',
-    role: 'Co-Founder & CTO',
-    company: 'Prism Cloud',
+      'They understand restraint. Our interiors finally breathe online with serene spacing, crisp typography, and a consultation flow homeowners actually finish.',
+    author: 'Karan Mehta',
+    role: 'Founder & Creative Lead',
+    company: 'Kanso Spatial Studio',
   },
   {
     quote:
-      'They rebuilt our entire storefront and brand language in five weeks flat. Clean code, zero drama, and our conversion rate jumped 64% right out of the gate.',
+      'Direct suite bookings jumped 74% after launch. Every scroll transition feels calm and sunlit on mobile — just like walking into the courtyard itself.',
     author: 'Sora Lindqvist',
-    role: 'Creative Director',
-    company: 'Solis Sound Lab',
+    role: 'Hospitality Director',
+    company: 'Sora Pavilions',
   },
 ];
 

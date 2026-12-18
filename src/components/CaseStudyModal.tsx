@@ -91,9 +91,13 @@ export function CaseStudyModal() {
               <div className="space-y-8 p-6 sm:p-10">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[var(--phantom)] uppercase">
-                    <span>Case Study {project.index}</span>
+                    <span>Project {project.index}</span>
                     <span>·</span>
                     <span>{project.category}</span>
+                    <span>·</span>
+                    <span>{project.location}</span>
+                    <span>·</span>
+                    <span>{project.area}</span>
                     <span>·</span>
                     <span>{project.year}</span>
                   </div>

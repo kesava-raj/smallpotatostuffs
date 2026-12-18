@@ -69,7 +69,7 @@ function ProjectCard({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono-tech text-[11px] tracking-widest text-[var(--phantom)] uppercase">
-                  {project.index} · {project.client}
+                  {project.index} · {project.location} · {project.area}
                 </p>
                 <h3 className="font-display mt-1 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-[1.7rem]">
                   {project.title}
