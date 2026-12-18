@@ -148,7 +148,7 @@ export function WorkSection() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-glass)] p-1.5 backdrop-blur-md"
+            className="no-scrollbar flex w-full min-w-0 max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border)] bg-[var(--surface-glass)] p-1.5 backdrop-blur-md sm:w-fit"
           >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -159,7 +159,7 @@ export function WorkSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative rounded-full px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)] ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)] sm:px-4 ${
                     isActive
                       ? 'text-white'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
