@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, Pause, Play, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore.ts';
 import { MagneticButton } from './MagneticButton.tsx';
 import { POTATO_QUIPS } from '../data/content.ts';
@@ -20,8 +20,6 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quipIndex, setQuipIndex] = useState<number | null>(null);
   const location = useLocation();
-  const isPaused = useAppStore((s) => s.isPaused);
-  const togglePaused = useAppStore((s) => s.togglePaused);
   const openInquiry = useAppStore((s) => s.openInquiry);
   const setCursor = useAppStore((s) => s.setCursor);
 
@@ -152,23 +150,6 @@ export function Header() {
 
           {/* Controls */}
           <div className="flex shrink-0 items-center gap-2">
-            {/* Motion Pause / Play (WCAG 2.2.2) */}
-            <button
-              type="button"
-              onClick={togglePaused}
-              onMouseEnter={() => setCursor(true)}
-              onMouseLeave={() => setCursor(false)}
-              title={isPaused ? 'Play animations' : 'Pause animations'}
-              aria-label={isPaused ? 'Play animations' : 'Pause animations'}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-[var(--text-muted)] transition-colors hover:border-[var(--phantom-bright)]/60 hover:text-[var(--phantom-bright)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)] sm:h-9 sm:w-9"
-            >
-              {isPaused ? (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
-
             <div className="hidden md:block">
               <MagneticButton
                 onClick={() => openInquiry()}
