@@ -5,6 +5,7 @@ import { useAppStore } from '../store/useAppStore.ts';
 
 export function ProjectModal() {
   const open = useAppStore((s) => s.inquiryOpen);
+  const prefilledBrief = useAppStore((s) => s.prefilledBrief);
   const close = useAppStore((s) => s.closeInquiry);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -12,16 +13,25 @@ export function ProjectModal() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
+    if (open && prefilledBrief) {
+      setBrief(prefilledBrief);
+    }
+  }, [open, prefilledBrief]);
+
+  useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('keydown', onKey);
     };
   }, [open, close]);
@@ -61,7 +71,8 @@ export function ProjectModal() {
             exit={{ x: '100%' }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col justify-between border-l border-[var(--border-strong)] bg-[var(--surface)] p-7 shadow-2xl sm:p-9"
+            className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--border-strong)] bg-[var(--surface)] p-7 shadow-2xl sm:p-9"
+            data-lenis-prevent
           >
             <div className="space-y-6">
               <div className="flex items-start justify-between">

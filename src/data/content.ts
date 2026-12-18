@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
       'Shader Library',
       'Performance Optimization',
     ],
-    accent: '#2563EB',
-    accentAlt: '#38BDF8',
+    accent: '#0891B2',
+    accentAlt: '#22D3EE',
     image: '/images/work-kestrel.jpg',
     pattern: 'orbit',
     featuredSpan: true,
@@ -93,8 +93,8 @@ export const PROJECTS: Project[] = [
       'Keyboard Command Palette',
       'API Architecture',
     ],
-    accent: '#1D4ED8',
-    accentAlt: '#818CF8',
+    accent: '#0E7490',
+    accentAlt: '#06B6D4',
     image: '/images/work-meridian.jpg',
     pattern: 'bars',
   },
@@ -124,8 +124,8 @@ export const PROJECTS: Project[] = [
       'Checkout Flow Optimization',
       'CMS Integration',
     ],
-    accent: '#0284C7',
-    accentAlt: '#60A5FA',
+    accent: '#06B6D4',
+    accentAlt: '#67E8F9',
     image: '/images/work-solis.jpg',
     pattern: 'waves',
   },
@@ -155,8 +155,8 @@ export const PROJECTS: Project[] = [
       'Motion System',
       'Investor Portal',
     ],
-    accent: '#1E40AF',
-    accentAlt: '#3B82F6',
+    accent: '#0E7490',
+    accentAlt: '#22D3EE',
     image: '/images/work-vanta.jpg',
     pattern: 'nodes',
   },
@@ -186,8 +186,8 @@ export const PROJECTS: Project[] = [
       'Latency Calculator',
       'Theme Engine',
     ],
-    accent: '#3B82F6',
-    accentAlt: '#93C5FD',
+    accent: '#0891B2',
+    accentAlt: '#67E8F9',
     image: '/images/work-prism.jpg',
     pattern: 'prism',
     featuredSpan: true,
@@ -218,8 +218,8 @@ export const PROJECTS: Project[] = [
       'CMS Architecture',
       'Responsive UI Kit',
     ],
-    accent: '#1E3A8A',
-    accentAlt: '#60A5FA',
+    accent: '#155E75',
+    accentAlt: '#22D3EE',
     image: '/images/work-forme.jpg',
     pattern: 'grid',
   },
@@ -412,10 +412,10 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     name: 'Launch Site Sprint',
     tag: 'Fixed scope',
-    price: '$8k – $18k',
-    cadence: '3 – 4 weeks',
+    price: '$2,500 – $6,500',
+    cadence: '2 – 4 weeks',
     description:
-      'Ideal for seed-stage startups, product launches, and growing businesses needing a sharp, memorable flagship website fast.',
+      'Ideal for early startups, indie launches, and growing businesses needing a sharp, memorable flagship website without agency bloat.',
     points: [
       'Custom design direction & copy polish',
       'Responsive build with motion & SEO',
@@ -426,8 +426,8 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     name: 'Interactive Web & 3D Flagship',
     tag: 'Most popular',
-    price: '$18k – $45k',
-    cadence: '5 – 8 weeks',
+    price: '$6,500 – $14,000',
+    cadence: '5 – 9 weeks',
     description:
       'Bespoke storytelling websites, real-time 3D/WebGL product moments, or headless e-commerce engineered to convert and endure.',
     points: [
@@ -441,10 +441,10 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     name: 'Embedded Studio Partner',
     tag: 'Monthly retainer',
-    price: '$7.5k / mo',
+    price: '$3,200 / mo',
     cadence: 'Cancel anytime',
     description:
-      'A senior design-engineering squad plugged straight into your Slack and GitHub for ongoing shipping, experiments, and scale.',
+      'Senior design-engineering support plugged straight into your Slack and GitHub for ongoing shipping, experiments, and steady growth.',
     points: [
       'Weekly design & production PRs',
       'Design system stewardship',
@@ -568,5 +568,252 @@ export const QUALITY_GATES = [
     title: 'SEO & Launch Readiness',
     metric: 'Zero-gap',
     detail: 'Open Graph previews, structured metadata, redirects, sitemaps, analytics wiring, and smooth zero-downtime deployment.',
+  },
+];
+
+export const POTATO_QUIPS = [
+  'Freshly peeled code — zero fluff.',
+  'Zero half-baked pixels shipped.',
+  'Small spud, big shipping energy.',
+  'Hot out of the oven — 99 Lighthouse.',
+  '100% organic TypeScript.',
+  'Mashed bugs, crispy builds.',
+] as const;
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  subtitle: string;
+  badge?: string;
+  price: number;
+  priceLabel: string;
+  cadence: string;
+  timeline: string;
+  weeks: number;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    id: 'tater',
+    name: 'Tater',
+    subtitle: 'Small bite, strong first impression',
+    price: 2500,
+    priceLabel: '$2,500',
+    cadence: 'one-time build',
+    timeline: '2 – 3 weeks',
+    weeks: 2.5,
+    description:
+      'A crisp, fast marketing landing page or launch site tailored for early products, indie makers, and growing local brands.',
+    features: [
+      'Custom responsive landing page (up to 4 sections)',
+      'Distinctive typography & light/dark styling',
+      'Contact / lead capture form with validation',
+      'Basic SEO meta, Open Graph & analytics',
+      '2 rounds of focused polish revisions',
+      'Full source code & deployment handoff',
+    ],
+  },
+  {
+    id: 'golden-crisp',
+    name: 'Golden Crisp',
+    subtitle: 'Our signature crowd-pleaser',
+    badge: 'Most popular',
+    price: 6500,
+    priceLabel: '$6,500',
+    cadence: 'one-time build',
+    timeline: '4 – 6 weeks',
+    weeks: 5,
+    description:
+      'A complete multi-page agency-grade website with bespoke motion, dedicated sub-pages, CMS wiring, and sharp editorial storytelling.',
+    features: [
+      'Up to 6 custom-designed pages & routing',
+      'Bespoke scroll reveals & micro-interactions',
+      'Light & dark dual-theme token system',
+      'CMS setup (blog, case studies, or team)',
+      '95+ Core Web Vitals & WCAG AA pass',
+      '30-day post-launch support cushion',
+    ],
+    highlighted: true,
+  },
+  {
+    id: 'loaded-spud',
+    name: 'Loaded Spud',
+    subtitle: 'The full works, zero shortcuts',
+    badge: 'Flagship',
+    price: 12500,
+    priceLabel: '$12,500',
+    cadence: 'starting at',
+    timeline: '6 – 9 weeks',
+    weeks: 7.5,
+    description:
+      'For ambitious launches needing custom WebGL/3D experiences, full-stack web apps, or high-converting headless e-commerce.',
+    features: [
+      'Unlimited modular pages & design system',
+      'Custom 3D / WebGL scenes & GLSL shaders',
+      'Full-stack API, auth, or Shopify headless',
+      'Interactive configurators & dashboards',
+      'End-to-end QA across desktop & mobile',
+      '60-day priority support & iteration',
+    ],
+  },
+];
+
+export const RETAINER_TIERS: PricingTier[] = [
+  {
+    id: 'peel-care',
+    name: 'Fresh Care',
+    subtitle: 'Keep your site crisp & fast',
+    price: 850,
+    priceLabel: '$850',
+    cadence: '/ month',
+    timeline: 'Ongoing',
+    weeks: 0,
+    description:
+      'Peace-of-mind maintenance, performance monitoring, small design tweaks, and content updates whenever your team needs them.',
+    features: [
+      'Up to 8 studio hours / month',
+      'Security & dependency updates',
+      'Monthly Core Web Vitals checkup',
+      'Async Slack & Loom updates',
+      'Cancel or pause anytime',
+    ],
+  },
+  {
+    id: 'harvest-squad',
+    name: 'Harvest Squad',
+    subtitle: 'Your embedded build crew',
+    badge: 'Best value',
+    price: 3200,
+    priceLabel: '$3,200',
+    cadence: '/ month',
+    timeline: 'Weekly PRs',
+    weeks: 0,
+    description:
+      'Dedicated design-engineering support plugged straight into your Slack and GitHub to ship new pages, features, and experiments every week.',
+    features: [
+      'Dedicated designer + developer',
+      'Weekly playable staging links & PRs',
+      'New landing pages & A/B experiments',
+      'Design system growth & motion polish',
+      'Direct founder-to-builder comms',
+    ],
+    highlighted: true,
+  },
+  {
+    id: 'full-farm',
+    name: 'Full Farm',
+    subtitle: 'High-velocity product partner',
+    price: 5800,
+    priceLabel: '$5,800',
+    cadence: '/ month',
+    timeline: 'Priority cadence',
+    weeks: 0,
+    description:
+      'Full cross-functional support covering product strategy, UI/UX, full-stack engineering, and interactive motion for fast-moving teams.',
+    features: [
+      'Product lead + designer + dev squad',
+      'Simultaneous web app & marketing tracks',
+      'Custom 3D/WebGL & campaign launches',
+      'Priority same-day turnaround on urgent bugs',
+      'Quarterly roadmap & conversion audit',
+    ],
+  },
+];
+
+export interface PricingAddon {
+  id: string;
+  label: string;
+  detail: string;
+  price: number;
+  weeksDelta: number;
+}
+
+export const PRICING_ADDONS: PricingAddon[] = [
+  {
+    id: 'webgl-hero',
+    label: 'Custom 3D / WebGL moment',
+    detail: 'Interactive Three.js centerpiece or custom shader backdrop',
+    price: 1800,
+    weeksDelta: 1,
+  },
+  {
+    id: 'cms-setup',
+    label: 'Headless CMS & blog',
+    detail: 'Editable case studies, posts, and team pages via Sanity or MDX',
+    price: 950,
+    weeksDelta: 0.5,
+  },
+  {
+    id: 'ecommerce',
+    label: 'Shopify headless storefront',
+    detail: 'Custom cart drawer, product pages & sub-second checkout flow',
+    price: 2400,
+    weeksDelta: 1.5,
+  },
+  {
+    id: 'brand-copy',
+    label: 'Brand polish & copywriting',
+    detail: 'Messaging hierarchy, crisp headlines & micro-copy overhaul',
+    price: 1200,
+    weeksDelta: 0.5,
+  },
+  {
+    id: 'i18n',
+    label: 'Multi-language (i18n)',
+    detail: 'Localized routing, RTL-safe layouts & switcher for 2+ locales',
+    price: 800,
+    weeksDelta: 0.5,
+  },
+  {
+    id: 'rush',
+    label: 'Hot-oven rush delivery',
+    detail: 'Dedicated priority sprint to shave ~1–2 weeks off launch date',
+    price: 1100,
+    weeksDelta: -1.5,
+  },
+];
+
+export interface ComparisonRow {
+  feature: string;
+  tater: boolean | string;
+  golden: boolean | string;
+  loaded: boolean | string;
+}
+
+export const PRICING_COMPARISON: ComparisonRow[] = [
+  { feature: 'Custom pages included', tater: '1 (4 sections)', golden: 'Up to 6', loaded: 'Unlimited' },
+  { feature: 'Light & dark dual theme', tater: true, golden: true, loaded: true },
+  { feature: 'Custom scroll & hover motion', tater: 'Light', golden: 'Full system', loaded: 'Bespoke + 3D' },
+  { feature: 'Headless CMS integration', tater: 'Add-on', golden: true, loaded: true },
+  { feature: '3D / WebGL scenes & shaders', tater: 'Add-on', golden: 'Add-on', loaded: true },
+  { feature: 'Full-stack API / Auth / Store', tater: false, golden: 'Basic', loaded: true },
+  { feature: 'Core Web Vitals (95+ target)', tater: true, golden: true, loaded: true },
+  { feature: 'Post-launch support', tater: '7 days', golden: '30 days', loaded: '60 days' },
+  { feature: '100% source code ownership', tater: true, golden: true, loaded: true },
+];
+
+export const PRICING_FAQS: FaqItem[] = [
+  {
+    question: 'How do payments work?',
+    answer:
+      'For one-time builds we split cleanly: 50% to reserve your kickoff slot and 50% right before production deployment. Monthly retainers are billed on the 1st with zero long-term lock-in.',
+  },
+  {
+    question: 'Can we start with Tater and upgrade to Golden Crisp later?',
+    answer:
+      'Yes! Every build uses the exact same modular React + TypeScript foundation, so expanding a single landing page into a full multi-page site never means starting over.',
+  },
+  {
+    question: 'Are hosting, domain, or third-party SaaS fees included?',
+    answer:
+      'Those stay directly in your name (e.g. Vercel, Netlify, Shopify, Sanity) so you always control billing and ownership. We help configure everything cleanly at launch.',
+  },
+  {
+    question: 'What if our scope is somewhere between two potato sizes?',
+    answer:
+      'Use the "Build your own box" estimator above or send us a quick brief — we happily tailor a transparent fixed quote to match exactly what you need.',
   },
 ];

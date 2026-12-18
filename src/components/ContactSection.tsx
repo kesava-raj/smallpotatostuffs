@@ -4,7 +4,7 @@ import { ArrowUpRight, CheckCircle2, Mail, MapPin } from 'lucide-react';
 import { MagneticButton } from './MagneticButton.tsx';
 
 const SCOPES = ['Web App', '3D / WebGL', 'Brand Site', 'E-Commerce', 'Design System'];
-const BUDGETS = ['$8k – $15k', '$15k – $30k', '$30k – $60k', '$60k+'];
+const BUDGETS = ['$2,000 – $5,000', '$5,000 – $10,000', '$10,000 – $18,000', '$18,000+'];
 
 export function ContactSection() {
   const [name, setName] = useState('');

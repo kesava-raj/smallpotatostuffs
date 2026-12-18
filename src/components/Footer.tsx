@@ -48,7 +48,7 @@ export function Footer() {
                   </em>
                 </p>
                 <p className="font-serif-editorial text-sm italic text-[var(--phantom)]">
-                  Monthly studio dispatch
+                  Monthly spud dispatch
                 </p>
               </div>
             </div>
@@ -94,6 +94,7 @@ export function Footer() {
                 ['Home', '/'],
                 ['Work', '/work'],
                 ['Services', '/services'],
+                ['Pricing', '/pricing'],
                 ['Process', '/process'],
                 ['About', '/about'],
                 ['Contact', '/contact'],
@@ -141,20 +142,32 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized editorial wordmark */}
+        {/* Oversized editorial wordmark with coding-potato mascot peek */}
         <div className="overflow-hidden border-y border-[var(--border)] py-6 sm:py-8">
-          <p className="font-display text-center text-[clamp(2.4rem,9.5vw,8.4rem)] leading-[0.9] font-semibold tracking-[-0.045em] text-[var(--text)] select-none">
-            Small{' '}
+          <p className="font-display flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-[clamp(2.4rem,9vw,8rem)] leading-[0.9] font-semibold tracking-[-0.045em] text-[var(--text)] select-none">
+            <span>Small</span>
             <em className="font-serif-editorial text-[1.14em] font-normal italic text-[var(--phantom)]">
               Potato
-            </em>{' '}
-            Stuffs
+            </em>
+            <span
+              className={`inline-flex h-[0.78em] w-[0.78em] items-center justify-center rounded-full align-middle transition-transform duration-300 hover:-rotate-12 hover:scale-110 ${
+                theme === 'dark' ? 'bg-white/95 p-[0.06em]' : ''
+              }`}
+            >
+              <img
+                src={potatoMark}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <span>Stuffs</span>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono-tech text-xs text-[var(--text-muted)]">
           <p>© {new Date().getFullYear()} Small Potato Stuffs. All rights reserved.</p>
-          <p>Built with React, Three.js &amp; Framer Motion — crafted by hand.</p>
+          <p>Freshly peeled &amp; shipped with React, Framer Motion &amp; Aqua Splash.</p>
         </div>
       </div>
     </footer>

@@ -103,11 +103,20 @@ export function Manifesto() {
       className="relative z-10 px-5 py-24 sm:px-8 sm:py-36 lg:px-12"
     >
       <div className="mx-auto max-w-7xl space-y-16">
-        <div className="flex items-center gap-3">
-          <span className="h-[1px] w-10 bg-[var(--phantom)]" aria-hidden="true" />
-          <span className="font-serif-editorial text-lg italic text-[var(--phantom)]">
-            01 — Our Manifesto
-          </span>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex items-center gap-3">
+            <span className="h-[1px] w-10 bg-[var(--phantom)]" aria-hidden="true" />
+            <span className="font-serif-editorial text-lg italic text-[var(--phantom)]">
+              01 — Our Manifesto
+            </span>
+          </div>
+          <p className="max-w-sm text-xs leading-relaxed text-[var(--text-muted)] sm:text-right">
+            Big agencies sell bloated decks. We stay{' '}
+            <em className="font-serif-editorial text-sm italic text-[var(--phantom)]">
+              small potatoes
+            </em>{' '}
+            on purpose — just senior builders shipping crisp work.
+          </p>
         </div>
 
         <h2 className="font-display max-w-5xl text-[clamp(1.9rem,4.5vw,4.1rem)] leading-[1.12] font-semibold tracking-[-0.03em]">

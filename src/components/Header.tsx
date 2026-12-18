@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore.ts';
 import { MagneticButton } from './MagneticButton.tsx';
+import { POTATO_QUIPS } from '../data/content.ts';
 import potatoMark from '../assets/potato-mark.png';
 
 const NAV_LINKS = [
   { label: 'Work', to: '/work' },
   { label: 'Services', to: '/services' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'Process', to: '/process' },
   { label: 'About', to: '/about' },
 ];
@@ -16,12 +18,24 @@ const NAV_LINKS = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [quipIndex, setQuipIndex] = useState<number | null>(null);
   const theme = useAppStore((s) => s.theme);
   const isPaused = useAppStore((s) => s.isPaused);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
   const togglePaused = useAppStore((s) => s.togglePaused);
   const openInquiry = useAppStore((s) => s.openInquiry);
   const setCursor = useAppStore((s) => s.setCursor);
+
+  useEffect(() => {
+    if (quipIndex === null) return;
+    const timer = window.setTimeout(() => setQuipIndex(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [quipIndex]);
+
+  const handleMascotClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setQuipIndex((prev) => (prev === null ? 0 : (prev + 1) % POTATO_QUIPS.length));
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -50,15 +64,14 @@ export function Header() {
           }`}
         >
           {/* Brand */}
-          <Link
-            to="/"
-            onMouseEnter={() => setCursor(true)}
-            onMouseLeave={() => setCursor(false)}
-            onClick={() => setMobileOpen(false)}
-            className="group flex items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)]"
-          >
-            <span
-              className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${
+          <div className="relative flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleMascotClick}
+              onMouseEnter={() => setCursor(true, 'BOOP')}
+              onMouseLeave={() => setCursor(false, '')}
+              aria-label="Say hi to the coding potato"
+              className={`group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300 hover:-rotate-12 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)] ${
                 theme === 'dark'
                   ? 'bg-white/95 p-0.5 ring-1 ring-white/25 shadow-[0_0_20px_var(--phantom-glow)]'
                   : 'p-0'
@@ -69,14 +82,36 @@ export function Header() {
                 alt="Small Potato Stuffs mascot"
                 className="h-full w-full object-contain"
               />
-            </span>
-            <span className="font-display text-sm font-semibold tracking-tight text-[var(--text)] sm:text-[15px]">
+            </button>
+
+            <Link
+              to="/"
+              onMouseEnter={() => setCursor(true)}
+              onMouseLeave={() => setCursor(false)}
+              onClick={() => setMobileOpen(false)}
+              className="font-display rounded-full text-sm font-semibold tracking-tight text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--phantom)] sm:text-[15px]"
+            >
               Small Potato{' '}
               <em className="font-serif-editorial text-[1.18em] font-normal italic text-[var(--phantom)]">
                 Stuffs
               </em>
-            </span>
-          </Link>
+            </Link>
+
+            <AnimatePresence>
+              {quipIndex !== null && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                  role="status"
+                  className="pointer-events-none absolute top-12 left-0 z-50 w-max rounded-full border border-[var(--border-strong)] bg-[var(--surface-strong)] px-3.5 py-1.5 font-serif-editorial text-sm italic text-[var(--phantom)] shadow-lg backdrop-blur-md"
+                >
+                  {POTATO_QUIPS[quipIndex]}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           {/* Desktop Navigation */}
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

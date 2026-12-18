@@ -14,15 +14,18 @@ export function CaseStudyModal() {
 
   useEffect(() => {
     if (!project) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeProject();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('keydown', onKey);
     };
   }, [project, closeProject]);
@@ -70,7 +73,10 @@ export function CaseStudyModal() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="overflow-y-auto">
+            <div
+              data-lenis-prevent
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            >
               <div className="aspect-[16/7.5] w-full border-b border-[var(--border)]">
                 <ProjectArtwork
                   pattern={project.pattern}

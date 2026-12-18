@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Lenis from 'lenis';
@@ -14,6 +14,7 @@ import { ProjectModal } from './components/ProjectModal.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { WorkPage } from './pages/WorkPage.tsx';
 import { ServicesPage } from './pages/ServicesPage.tsx';
+import { PricingPage } from './pages/PricingPage.tsx';
 import { ProcessPage } from './pages/ProcessPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
@@ -38,6 +39,7 @@ function AnimatedRoutes() {
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/process" element={<ProcessPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -50,8 +52,12 @@ function AnimatedRoutes() {
 
 export default function App() {
   const isPaused = useAppStore((s) => s.isPaused);
+  const modalOpen = useAppStore(
+    (s) => s.selectedProject !== null || s.inquiryOpen,
+  );
   const setScrollProgress = useAppStore((s) => s.setScrollProgress);
   const syncTheme = useAppStore((s) => s.syncThemeFromSystemOrStorage);
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Keep theme synchronized with OS preference changes & cross-tab storage edits
   useEffect(() => {
@@ -94,6 +100,11 @@ export default function App() {
       smoothWheel: true,
       touchMultiplier: 1.5,
     });
+    lenisRef.current = lenis;
+
+    if (useAppStore.getState().selectedProject || useAppStore.getState().inquiryOpen) {
+      lenis.stop();
+    }
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -105,8 +116,20 @@ export default function App() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [isPaused]);
+
+  // Freeze background Lenis scrolling while any modal/drawer is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (modalOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [modalOpen]);
 
   return (
     <MotionConfig reducedMotion="user">

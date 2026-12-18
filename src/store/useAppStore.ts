@@ -39,6 +39,7 @@ interface AppState {
   cursorActive: boolean;
   selectedProject: Project | null;
   inquiryOpen: boolean;
+  prefilledBrief: string;
   scrollProgress: number;
   toggleTheme: () => void;
   syncThemeFromSystemOrStorage: () => void;
@@ -47,7 +48,7 @@ interface AppState {
   setCursor: (active: boolean, label?: string) => void;
   openProject: (project: Project) => void;
   closeProject: () => void;
-  openInquiry: () => void;
+  openInquiry: (prefill?: string) => void;
   closeInquiry: () => void;
   setScrollProgress: (value: number) => void;
 }
@@ -60,6 +61,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   cursorActive: false,
   selectedProject: null,
   inquiryOpen: false,
+  prefilledBrief: '',
   scrollProgress: 0,
 
   toggleTheme: () => {
@@ -92,7 +94,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   setCursor: (active, label = '') => set({ cursorActive: active, cursorLabel: label }),
   openProject: (project) => set({ selectedProject: project }),
   closeProject: () => set({ selectedProject: null }),
-  openInquiry: () => set({ inquiryOpen: true }),
-  closeInquiry: () => set({ inquiryOpen: false }),
+  openInquiry: (prefill) =>
+    set({
+      inquiryOpen: true,
+      prefilledBrief: typeof prefill === 'string' ? prefill : '',
+    }),
+  closeInquiry: () => set({ inquiryOpen: false, prefilledBrief: '' }),
   setScrollProgress: (value) => set({ scrollProgress: value }),
 }));

@@ -10,24 +10,24 @@
     color-scheme: light;
   }
 
-  /* Pure white light mode (default) + deep dark blue-purple mode */
-  --bg: light-dark(#ffffff, hsl(260 87% 3%));
-  --bg-subtle: light-dark(rgba(248, 250, 252, 0.86), rgba(8, 3, 20, 0.72));
-  --surface: light-dark(rgba(255, 255, 255, 0.9), rgba(10, 6, 22, 0.82));
-  --surface-glass: light-dark(rgba(255, 255, 255, 0.78), rgba(10, 6, 22, 0.62));
-  --surface-strong: light-dark(rgba(255, 255, 255, 0.94), rgba(10, 6, 22, 0.88));
-  --border: light-dark(rgba(15, 23, 42, 0.1), rgba(242, 240, 235, 0.13));
-  --border-strong: light-dark(rgba(29, 78, 216, 0.28), rgba(96, 165, 250, 0.34));
-  --text: light-dark(#0a1120, hsl(40 6% 95%));
-  --text-muted: light-dark(#475569, hsl(40 6% 82% / 0.76));
-  --text-faint: light-dark(#64748b, hsl(40 6% 70% / 0.6));
+  /* Pure white light mode (default) + deep ocean-midnight dark mode */
+  --bg: light-dark(#ffffff, #030b0f);
+  --bg-subtle: light-dark(rgba(236, 250, 253, 0.86), rgba(4, 18, 24, 0.74));
+  --surface: light-dark(rgba(255, 255, 255, 0.92), rgba(5, 20, 28, 0.84));
+  --surface-glass: light-dark(rgba(255, 255, 255, 0.8), rgba(5, 20, 28, 0.64));
+  --surface-strong: light-dark(rgba(255, 255, 255, 0.95), rgba(5, 20, 28, 0.9));
+  --border: light-dark(rgba(8, 51, 68, 0.11), rgba(207, 250, 254, 0.14));
+  --border-strong: light-dark(rgba(8, 145, 178, 0.32), rgba(34, 211, 238, 0.36));
+  --text: light-dark(#06202b, #f0fdff);
+  --text-muted: light-dark(#3b5a68, rgba(207, 250, 254, 0.76));
+  --text-faint: light-dark(#64808c, rgba(165, 243, 252, 0.56));
 
-  /* Phantom Blue accent system */
-  --phantom: light-dark(#1d4ed8, #3b82f6);
-  --phantom-bright: light-dark(#2563eb, #60a5fa);
-  --phantom-deep: light-dark(#1e3a8a, #1d4ed8);
-  --phantom-soft: light-dark(rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.16));
-  --phantom-glow: light-dark(rgba(37, 99, 235, 0.22), rgba(59, 130, 246, 0.32));
+  /* Aqua Splash accent system */
+  --phantom: light-dark(#0891b2, #06b6d4);
+  --phantom-bright: light-dark(#06b6d4, #67e8f9);
+  --phantom-deep: light-dark(#0e7490, #0891b2);
+  --phantom-soft: light-dark(rgba(6, 182, 212, 0.12), rgba(34, 211, 238, 0.16));
+  --phantom-glow: light-dark(rgba(6, 182, 212, 0.25), rgba(34, 211, 238, 0.34));
 
   --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, Cambria, serif;
@@ -175,7 +175,7 @@
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: light-dark(rgba(29, 78, 216, 0.3), rgba(59, 130, 246, 0.35));
+  background: light-dark(rgba(8, 145, 178, 0.34), rgba(34, 211, 238, 0.38));
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -22,7 +22,7 @@ export function Hero() {
         aria-hidden="true"
         className={`pointer-events-none absolute top-1/2 left-1/2 h-[527px] w-[984px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 blur-[82px] transition-colors duration-500 ${
           theme === 'dark'
-            ? 'bg-gray-950 opacity-90'
+            ? 'bg-[#030b0f] opacity-90'
             : 'bg-white opacity-75'
         }`}
       />
@@ -126,7 +126,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
           <span className="font-mono-tech">Est. 2026</span>
           <span className="hidden sm:inline text-[var(--phantom)]">—</span>
-          <span>React, Next.js, Three.js &amp; GLSL</span>
+          <span>Freshly peeled code, zero half-baked pixels</span>
           <span className="hidden sm:inline text-[var(--phantom)]">—</span>
           <em className="font-serif-editorial text-sm italic text-[var(--text)]">Remote worldwide</em>
         </div>

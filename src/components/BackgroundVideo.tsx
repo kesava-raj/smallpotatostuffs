@@ -120,7 +120,10 @@ export function BackgroundVideo() {
         className="absolute inset-0 h-full w-full object-cover"
         style={{
           opacity: 0,
-          filter: theme === 'light' ? 'url(#dark-tubes-on-white)' : 'none',
+          filter:
+            theme === 'light'
+              ? 'url(#dark-tubes-on-white) hue-rotate(-52deg) saturate(1.18)'
+              : 'hue-rotate(-52deg) saturate(1.15)',
         }}
       />
     </div>
